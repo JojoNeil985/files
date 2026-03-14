@@ -1,0 +1,1477 @@
+/* =============================================================
+   GRÜNE JUGEND – Stylesheet
+   Brand Colors from Styleguide
+   ============================================================= */
+
+/* --- LOKALE SCHRIFTEN --- */
+@font-face {
+  font-family: 'CyGrotesk';
+  src: url('fonts/CyGrotesk-WideDark.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('fonts/Gotham Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- CSS VARIABLES --- */
+:root {
+  --dark-green: #00491e;
+  --light-green: #92ce25;
+  --yellow: #ffdb03;
+  --lavender: #9999cc;
+  --offwhite: #f5f3e2;
+  --black: #000000;
+  --white: #ffffff;
+
+  --font-headline: 'CyGrotesk', 'Arial Black', sans-serif;
+  --font-body: 'Gotham', 'Arial', sans-serif;
+
+  --navbar-height: 60px;
+}
+
+/* --- RESET --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--offwhite);
+  color: var(--dark-green);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =============================================================
+   NAVBAR
+   ============================================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: stretch;
+  background-color: var(--offwhite);
+  border-bottom: 2px solid var(--dark-green);
+  height: var(--navbar-height);
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-right: 2px solid var(--dark-green);
+}
+
+.logo-text {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 13px;
+  line-height: 1.1;
+  color: var(--dark-green);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.navbar__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--dark-green);
+  border-left: 2px solid var(--dark-green);
+  padding: 0 24px;
+  background-color: var(--yellow);
+  max-width: 120px;
+  margin: 0 auto;
+}
+
+.navbar__cta--active {
+  background-color: var(--yellow);
+}
+
+.navbar__cta-link {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  margin-left: auto;
+}
+
+.navbar__nav a {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid transparent;
+  letter-spacing: 0.03em;
+  transition: background-color 0.15s;
+}
+
+.navbar__nav a:hover,
+.navbar__nav a.nav-active {
+  background-color: var(--light-green);
+}
+
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--dark-green);
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background-color: var(--dark-green);
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  z-index: 999;
+  border-bottom: 2px solid var(--light-green);
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+.mobile-nav a {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--light-green);
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(146, 206, 37, 0.2);
+}
+
+.mobile-nav a:hover {
+  background-color: var(--dark-green);
+  color: var(--yellow);
+}
+
+/* =============================================================
+   IMAGE PLACEHOLDERS
+   ============================================================= */
+.img-placeholder {
+  background-color: #c8c8b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.img-placeholder span {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  padding: 8px;
+}
+
+.img-placeholder--wide {
+  min-height: 300px;
+}
+
+.img-placeholder--fullwidth {
+  min-height: 400px;
+}
+
+.img-placeholder--event {
+  min-height: 260px;
+}
+
+.img-placeholder--person {
+  min-height: 200px;
+  aspect-ratio: 3/4;
+  max-width: 200px;
+}
+
+.img-placeholder--map {
+  min-height: 200px;
+  max-width: 300px;
+}
+
+.img-placeholder--bundesland {
+  min-height: 220px;
+}
+
+.img-placeholder--contact {
+  min-height: 100%;
+  min-height: 500px;
+}
+
+.img-placeholder--page-hero {
+  min-height: 350px;
+}
+
+/* =============================================================
+   HERO SECTION (Homepage)
+   ============================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  min-height: calc(100vh - var(--navbar-height) - 80px);
+  background-color: var(--offwhite);
+}
+
+.hero__content {
+  padding: 48px 40px;
+  background-color: var(--offwhite);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 2px solid var(--dark-green);
+}
+
+.hero__headline {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: -0.02em;
+  max-width: 600px;
+}
+
+.hero__logo-icon {
+  margin-top: 32px;
+  width: 120px;
+  opacity: 0.15;
+}
+
+.gj-icon {
+  width: 100%;
+  height: auto;
+}
+
+/* EVENTS SIDEBAR */
+.hero__events-sidebar {
+  background-color: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-left: 2px solid var(--dark-green);
+}
+
+.events-sidebar__header {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  padding: 10px 16px;
+  border-bottom: 2px solid var(--dark-green);
+  letter-spacing: 0.02em;
+}
+
+.events-sidebar__item {
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--dark-green);
+  flex: 1;
+}
+
+.events-sidebar__date {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--dark-green);
+  margin-bottom: 6px;
+}
+
+.events-sidebar__img-placeholder {
+  width: 100%;
+  height: 100px;
+  background-color: #b8b870;
+  margin-bottom: 8px;
+}
+
+.events-sidebar__title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.events-sidebar__link {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dark-green);
+  text-transform: uppercase;
+}
+
+.events-sidebar__link:hover {
+  text-decoration: underline;
+}
+
+.events-sidebar__all {
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  display: block;
+}
+
+.events-sidebar__all:hover {
+  text-decoration: underline;
+}
+
+/* =============================================================
+   SUBLINE / INTRO BAND
+   ============================================================= */
+.subline-section {
+  background-color: var(--offwhite);
+  padding: 24px 40px;
+  border-top: 2px solid var(--dark-green);
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.subline-text {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(13px, 1.8vw, 18px);
+  text-transform: uppercase;
+  color: var(--dark-green);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  max-width: 900px;
+}
+
+/* =============================================================
+   GENERIC SECTION STYLES
+   ============================================================= */
+.section {
+  padding: 0;
+}
+
+.section--green-bg {
+  background-color: var(--light-green);
+  padding: 24px 40px;
+  border-bottom: 2px solid var(--dark-green);
+  border-top: 2px solid var(--dark-green);
+}
+
+.section--offwhite {
+  background-color: var(--offwhite);
+  padding: 32px 40px;
+}
+
+.section--green-bg-label-bar {
+  background-color: var(--light-green);
+  padding: 20px 40px;
+  border-top: 2px solid var(--dark-green);
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.section__heading {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 52px);
+  text-transform: uppercase;
+  color: var(--dark-green);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.section__heading--left {
+  text-align: left;
+}
+
+.section__heading--green-bg-label {
+  display: inline-block;
+}
+
+/* SPLIT SECTION */
+.section--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.split__text {
+  padding: 40px 40px;
+  background-color: var(--offwhite);
+  border-right: 2px solid var(--dark-green);
+  display: flex;
+  align-items: center;
+}
+
+.split__text p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-green);
+  max-width: 500px;
+}
+
+.split__image {
+  background-color: #c8c8b8;
+}
+
+.split__image .img-placeholder {
+  min-height: 280px;
+}
+
+/* =============================================================
+   WAS WIR MACHEN
+   ============================================================= */
+.was-wir-machen {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.was-wir-machen__text p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-green);
+}
+
+/* =============================================================
+   FULLWIDTH IMAGE
+   ============================================================= */
+.fullwidth-image {
+  width: 100%;
+  border-top: 2px solid var(--dark-green);
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.fullwidth-image .img-placeholder--fullwidth {
+  min-height: 380px;
+}
+
+/* =============================================================
+   ACTIVITIES (CAMPS / SEMINARE / KONGRESSE / BILDUNGSREISEN)
+   ============================================================= */
+.activities-section {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.activity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--dark-green);
+  min-height: 200px;
+}
+
+.activity:last-child {
+  border-bottom: none;
+}
+
+.activity__image {
+  border-right: 2px solid var(--dark-green);
+}
+
+.activity__image .img-placeholder {
+  min-height: 200px;
+}
+
+.activity--reverse .activity__image {
+  order: 2;
+  border-right: none;
+  border-left: 2px solid var(--dark-green);
+}
+
+.activity--reverse .activity__content {
+  order: 1;
+}
+
+.activity__content {
+  padding: 28px 32px;
+  background-color: var(--light-green);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.activity__title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: -0.02em;
+}
+
+.activity__text {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dark-green);
+}
+
+.activity__link {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: 0.03em;
+}
+
+.activity__link:hover {
+  text-decoration: underline;
+}
+
+/* =============================================================
+   UNSER ZIEL
+   ============================================================= */
+.unser-ziel {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.unser-ziel__text p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-green);
+}
+
+/* =============================================================
+   PAGE TITLE BAR
+   ============================================================= */
+.page-title-bar {
+  padding: 20px 40px;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.page-title-bar--yellow {
+  background-color: var(--yellow);
+}
+
+.page-title-bar--green {
+  background-color: var(--light-green);
+}
+
+.page-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 60px);
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+}
+
+/* =============================================================
+   PAGE HERO IMAGE
+   ============================================================= */
+.page-hero-img {
+  width: 100%;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.page-hero-img .img-placeholder--page-hero {
+  min-height: 380px;
+}
+
+/* =============================================================
+   VORSTAND GRID (Über Uns)
+   ============================================================= */
+.vorstand-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.vorstand-person .img-placeholder--person {
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-width: none;
+  min-height: 0;
+}
+
+/* =============================================================
+   VOR ORT SECTION
+   ============================================================= */
+.vor-ort-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.vor-ort-map {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vor-ort-hint {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--dark-green);
+  line-height: 1.4;
+}
+
+/* =============================================================
+   BUNDESLÄNDER LIST
+   ============================================================= */
+.bundeslaender-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.bundesland-item {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  border-bottom: 2px solid var(--dark-green);
+  min-height: 180px;
+}
+
+.bundesland-item:last-child {
+  border-bottom: none;
+}
+
+.bundesland-logo {
+  background-color: var(--light-green);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 2px solid var(--dark-green);
+  gap: 4px;
+}
+
+.bundesland-logo-text {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.0;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: -0.02em;
+}
+
+.bundesland-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dark-green);
+}
+
+.bundesland-info {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  border-right: 2px solid var(--dark-green);
+  background-color: var(--offwhite);
+}
+
+.bundesland-info p {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--dark-green);
+  line-height: 1.4;
+}
+
+.bundesland-image .img-placeholder--bundesland {
+  min-height: 180px;
+}
+
+/* =============================================================
+   EVENTS PAGE
+   ============================================================= */
+.events-intro {
+  padding: 28px 40px;
+  background-color: var(--offwhite);
+  border-bottom: 2px solid var(--dark-green);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.events-intro p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dark-green);
+}
+
+.events-grid-section {
+  background-color: var(--yellow);
+  padding: 0;
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.event-card {
+  border-right: 2px solid var(--dark-green);
+  background-color: var(--yellow);
+}
+
+.event-card:last-child {
+  border-right: none;
+}
+
+.event-card__image {
+  border-bottom: 2px solid var(--dark-green);
+}
+
+.event-card__image .img-placeholder--event {
+  min-height: 260px;
+}
+
+.event-card__body {
+  padding: 16px 20px;
+}
+
+.event-card__title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.event-card__date {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--dark-green);
+  margin-bottom: 8px;
+}
+
+.event-card__link {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: 0.03em;
+}
+
+.event-card__link:hover {
+  text-decoration: underline;
+}
+
+/* =============================================================
+   CONTACT / WERDE AKTIV PAGE
+   ============================================================= */
+.contact-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--dark-green);
+  background-color: var(--offwhite);
+}
+
+.contact-section__image {
+  border-right: 2px solid var(--dark-green);
+}
+
+.contact-section__image .img-placeholder--contact {
+  min-height: 100%;
+  height: 100%;
+}
+
+.contact-section__form {
+  padding: 28px 32px;
+  background-color: var(--offwhite);
+}
+
+.form-label-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.form-group-header {
+  margin-bottom: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--dark-green);
+}
+
+.form-field input,
+.form-field textarea {
+  border: none;
+  border-bottom: 1.5px solid var(--dark-green);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--dark-green);
+  padding: 6px 0;
+  outline: none;
+  width: 100%;
+}
+
+.form-field textarea {
+  resize: vertical;
+  border: 1.5px solid var(--dark-green);
+  padding: 8px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--light-green);
+}
+
+.form-field--full {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.form-section-divider {
+  height: 2px;
+  background-color: var(--dark-green);
+  margin: 20px 0 16px;
+}
+
+/* BUNDESLAND CHECKBOXES */
+.bundesland-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--dark-green);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--dark-green);
+  width: 14px;
+  height: 14px;
+}
+
+/* SUBMIT BUTTON */
+.form-submit-btn {
+  display: block;
+  width: 100%;
+  background-color: var(--yellow);
+  border: none;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--dark-green);
+  padding: 14px 24px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  margin-top: 20px;
+  transition: background-color 0.15s;
+}
+
+.form-submit-btn:hover {
+  background-color: #e8c700;
+}
+
+/* NEWSLETTER SECTION */
+.newsletter-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  border-bottom: 2px solid var(--dark-green);
+  background-color: var(--offwhite);
+}
+
+.newsletter-section__text {
+  padding: 32px 40px;
+  border-right: 2px solid var(--dark-green);
+  display: flex;
+  align-items: center;
+}
+
+.newsletter-section__text p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-green);
+}
+
+.newsletter-section__form {
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.newsletter-section__form .form-field label {
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+.footer {
+  background-color: var(--dark-green);
+  margin-top: 0;
+}
+
+.footer__top {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 2px solid var(--light-green);
+  padding: 0;
+}
+
+.footer__cta-col {
+  padding: 16px 20px;
+  border-right: 4px solid var(--light-green);
+  background-color: var(--dark-green);
+  min-width: 100px;
+}
+
+.footer__cta-text {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: var(--light-green);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 0;
+  padding: 0 32px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.footer__nav a {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--light-green);
+  padding: 16px 20px;
+  letter-spacing: 0.03em;
+  transition: color 0.15s;
+}
+
+.footer__nav a:hover {
+  color: var(--yellow);
+}
+
+.footer__bottom {
+  padding: 40px 40px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background-color: var(--dark-green);
+}
+
+.footer__logo-large {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 100px);
+  text-transform: uppercase;
+  color: var(--light-green);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.footer__social {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+.footer__social-icon {
+  color: var(--light-green);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s;
+}
+
+.footer__social-icon:hover {
+  color: var(--yellow);
+}
+
+/* =============================================================
+   RESPONSIVE - TABLET
+   ============================================================= */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr 220px;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .events-grid .event-card:last-child {
+    grid-column: span 2;
+    border-right: none;
+  }
+
+  .vorstand-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bundesland-item {
+    grid-template-columns: 160px 1fr;
+  }
+
+  .bundesland-item .bundesland-image {
+    display: none;
+  }
+
+  .was-wir-machen,
+  .unser-ziel {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section__image {
+    display: none;
+  }
+
+  .newsletter-section {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-section__text {
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+    padding: 24px 32px;
+  }
+
+  .footer__logo-large {
+    font-size: clamp(36px, 6vw, 72px);
+  }
+}
+
+/* =============================================================
+   RESPONSIVE - MOBILE
+   ============================================================= */
+@media (max-width: 768px) {
+  :root {
+    --navbar-height: 56px;
+  }
+
+  /* Navbar */
+  .navbar {
+    grid-template-columns: auto 1fr auto auto;
+    position: sticky;
+  }
+
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__burger {
+    display: flex;
+  }
+
+  .navbar__cta {
+    max-width: 80px;
+    padding: 0 12px;
+  }
+
+  .navbar__cta-link {
+    font-size: 11px;
+  }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero__content {
+    padding: 28px 20px;
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+  }
+
+  .hero__events-sidebar {
+    border-left: none;
+    border-top: 2px solid var(--dark-green);
+  }
+
+  /* Sections */
+  .section--green-bg,
+  .section--offwhite,
+  .section--green-bg-label-bar {
+    padding: 16px 20px;
+  }
+
+  .section--split {
+    grid-template-columns: 1fr;
+  }
+
+  .split__text {
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+    padding: 24px 20px;
+  }
+
+  .subline-section {
+    padding: 16px 20px;
+  }
+
+  /* Activities */
+  .activity {
+    grid-template-columns: 1fr;
+  }
+
+  .activity__image {
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+  }
+
+  .activity--reverse .activity__image {
+    order: 1;
+    border-left: none;
+    border-bottom: 2px solid var(--dark-green);
+  }
+
+  .activity--reverse .activity__content {
+    order: 2;
+  }
+
+  .activity__content {
+    padding: 20px;
+  }
+
+  /* Events */
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events-grid .event-card:last-child {
+    grid-column: span 1;
+  }
+
+  .event-card {
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+  }
+
+  .events-intro {
+    padding: 20px 20px;
+  }
+
+  /* Footer */
+  .footer__top {
+    flex-direction: column;
+  }
+
+  .footer__cta-col {
+    border-right: none;
+    border-bottom: 2px solid var(--light-green);
+  }
+
+  .footer__nav {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 8px 16px;
+    margin-left: 0;
+  }
+
+  .footer__nav a {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .footer__bottom {
+    padding: 24px 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer__logo-large {
+    font-size: clamp(40px, 12vw, 80px);
+  }
+
+  /* Contact / Werde Aktiv */
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section__form {
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bundesland-checkboxes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-title-bar {
+    padding: 16px 20px;
+  }
+
+  /* Über uns */
+  .vorstand-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .vor-ort-header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .bundesland-item {
+    grid-template-columns: 1fr;
+  }
+
+  .bundesland-logo {
+    border-right: none;
+    border-bottom: 2px solid var(--dark-green);
+  }
+
+  .bundesland-info {
+    border-right: none;
+  }
+
+  .bundesland-image {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__headline {
+    font-size: clamp(24px, 8vw, 40px);
+  }
+
+  .vorstand-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bundesland-checkboxes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =============================================================
+   ECHTE BILDER – sizing & object-fit
+   ============================================================= */
+
+/* Sidebar Events */
+.events-sidebar__img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Split section (Überzeugung) */
+.section-img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fullwidth Foto */
+.fullwidth-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Activity Fotos (Camps / Seminare etc.) */
+.activity-img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Events Karten */
+.event-card__img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Über uns – Hero oben */
+.page-hero-img {
+  width: 100%;
+  border-bottom: 2px solid var(--dark-green);
+}
+.page-hero-img__img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* Vorstand Einzelporträts */
+.vorstand-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+/* Bundesland Logo-Bild */
+.bundesland-logo-img {
+  background-color: var(--light-green);
+  border-right: 2px solid var(--dark-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.bundesland-logo-img__img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Bundesland Gruppenfoto */
+.bundesland-foto {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bundesland Item mit nur Logo (kein Foto) */
+.bundesland-item--logo-only {
+  grid-template-columns: 1fr;
+}
+
+/* Werde Aktiv Kontaktfoto */
+.contact-img {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bundesland Item Layout anpassen für echte Bilder */
+.bundesland-item {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  border-bottom: 2px solid var(--dark-green);
+  min-height: 200px;
+}
+.bundesland-item:last-child {
+  border-bottom: none;
+}
